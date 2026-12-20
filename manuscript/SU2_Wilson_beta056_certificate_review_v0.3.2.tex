@@ -1,0 +1,206 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,needspace}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[hidelinks,pdfauthor={Daegeon Kang},pdftitle={Numerical certificates for SU(2) Wilson lattice gauge theory with 0 <= beta <= 0.56}]{hyperref}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\tr}{Tr}
+\newcommand{\ttfile}[1]{\texttt{#1}}
+\title{Numerical certificates for $\SU(2)$ Wilson lattice gauge theory with $0\le\beta\le0.56$}
+\author{Daegeon Kang\\[2pt]\small Project coordinator}
+\date{\small Preprint \textperiodcentered{} Version 0.3.2\\[4pt]\footnotesize \copyright{} 2026 Daegeon Kang \textperiodcentered{} \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give reproducible numerical certificates for a four-dimensional $\SU(2)$ Wilson lattice calculation through the coupling endpoint $\beta_*=14/25$. Exact integer and rational arithmetic verify 47 Schur-complement comparisons in a 56-port matrix and a positive residual over a full energy triangle, with exact rational coverage checks. An outward-rounded interval calculation over 51,360 pairs of tilt intervals bounds the local two-spin maximal correlation by $0.1412606$, below the comparison threshold $0.14131$. We give the block-comparison argument and the corrected local eight-star estimate, with a volume-uniform heat-bath gap of at least $0.004$. A colour sweep and the gauge-projected Wilson transfer operator then give a volume-uniform physical transfer gap greater than $5.27045\times10^{-5}$ in lattice units on the stated even periodic spatial boxes. These gap estimates hold uniformly for $0\le\beta\le\beta_*$ on the untwisted lattice at fixed spacing.
+\end{abstract}
+
+\section{Setting and results}
+The Wilson plaquette convention used here is $\exp(\beta\,\operatorname{Re}\tr U_p/2)$, with $U_p\in\SU(2)$ the ordered product around a plaquette. Set $\beta_*=14/25$. We use $\beta$ for the actual Wilson coupling and make all numerical certificates at the feature scale $\beta_*$. Section~\ref{sec:uniform-coupling} explains why a single certificate covers $0\le\beta\le\beta_*$. Table~\ref{tab:bounds} reports rational inequalities with outward rounding. The notation for the auxiliary coefficients follows the supplied Schur calculation. The last two rows concern the interval calculation and its comparison with the matrix input $r=0.14131$.~\cite{wilson,archive}
+
+\begin{table}[htbp]
+\centering
+\caption{Bounds verified on replay. The displayed decimal endpoints are exact rationals. The feature scale is $\beta_*$.}
+\label{tab:bounds}
+\smallskip
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Verified inequality \\
+\midrule
+Auxiliary Schur coefficients & $6c+d<0.161402$, $t_Z<0.053678$ \\
+12-block Schur margin & $>0.0068339$ \\
+8-block Schur margin & $>0.0053375$ \\
+Triangle residual & $>0.0002162$ \\
+Haar-moment envelope $R_*$ & $<0.1412606$ \\
+Arithmetic slack $r-R_*$ & $>0.0000494$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Relation to previous strong-coupling methods.}
+Osterwalder and Seiler use positivity and strong-coupling expansions to construct a positive transfer operator and prove strong-coupling results, including analyticity and a confinement bound. Shen, Zhu and Zhu study a link Langevin generator by functional inequalities and obtain infinite-volume conclusions for a strong-coupling regime in their own coupling convention. Weak-dependence methods such as approximate entropy tensorization also use conditional control to obtain functional inequalities. Here the generator updates even stars, and the calculation first bounds nonlinear conditional correlations and then keeps the local graph structure through Schur complements. The contribution at this endpoint is a reproducible finite certificate for this route, including exhaustive energy-triangle coverage. These approaches treat different generators or observables.~\cite{osterwalder,shen,caputo}
+
+Rajabu's December 12, 2026 preprint reports a transfer gap of at least $0.137$ for the same half-trace normalization, periodic spatial periods at least five, and $0\le\beta\le0.45$. It uses a differential covariance estimate and also proves a periodic pressure comparison. The earlier $0.711$ endpoint discussed there concerns a free-boundary infinite-volume state. Our periodic estimate reaches $0.56$ under the even-period restriction and gives a smaller explicit gap lower bound. The difference in the ranges is a comparison between these two reports.~\cite{rajabu}
+
+\section{Schur-complement comparisons}\label{sec:schur}
+Let $\mathcal A=\{\pm1,\pm2,\pm3,\pm4\}$ and let a port be an ordered pair $(a,b)\in\mathcal A^2$ with $b\ne -a$. Let $E$ be the adjacency matrix on the 56 ports. Two distinct ports $(a,b)$ and $(c,d)$ are adjacent if $a=c$ and $|b|\ne |d|$, or if $(c,d)=(b,a)$. The comparison matrix is $J=I-rE$. Ports with $b=a$ have six neighbours with the same first coordinate. Every other port has five such neighbours and one reversed neighbour. Thus $J$ is symmetric and satisfies
+\begin{equation}
+J\succeq (1-6r)I=0.15214\,I.
+\label{eq:J}
+\end{equation}
+
+Each comparison specifies disjoint port sets $U,V$ and a set $C$ of coordinates to delete. Write $K=U\cup V$ and $T=\mathcal P\setminus(K\cup C)$, where $\mathcal P$ denotes the set of all ports. On the principal matrix obtained by deleting $C$, form the Schur complement
+\[
+S=J_{KK}-J_{KT}J_{TT}^{-1}J_{TK}.
+\]
+For $T=\varnothing$, take $S=J_{KK}$. Equation~\eqref{eq:J} ensures that the required principal matrices and Schur complements are positive definite. For a positive rational candidate $u$, block congruence and the Schur criterion give
+\begin{equation}
+\begin{pmatrix}uS_{UU}&S_{UV}\\S_{VU}&uS_{VV}\end{pmatrix}\succ0
+\quad\Longleftrightarrow\quad
+\left\|S_{UU}^{-1/2}S_{UV}S_{VV}^{-1/2}\right\|_2<u.
+\label{eq:compare}
+\end{equation}
+Appendix~\ref{app:comparison} proves that this norm controls the corresponding conditional block correlation for a positive, non-Gaussian density. The inputs $U,V,C$ and all 47 comparisons are enumerated in \ttfile{original/exactcheck.py}. After clearing positive factors and denominators, the script verifies the leading principal determinants by fraction-free elimination. Floating-point singular values propose $u$. The determinant tests certify it. The same script substitutes these rational bounds into the two Schur residuals and encloses their square roots with integer square-root bounds before checking Table~\ref{tab:bounds}.
+
+\section{An inequality on the energy triangle}
+The supplied scalar check uses rational coefficients $a,b,F,G,H$ obtained from the preceding comparisons and a fixed domain size $h=0.862$. In particular $0<G<F<1/2$ and $a<1$ on replay. The domain of $(x,y)$ is $0\le x\le h$, $0\le y\le x/2$. Set
+\[
+A=y,\qquad B=x-2y,\qquad C=4-x+y,\qquad \delta=H-x+y.
+\]
+For $i,j\ge0$ with $i+2j\le 2F$ and $j\le G$, the checked residual is
+\begin{equation}
+C\delta\left(1+2b+\frac{\delta}{1-a}\right)
+-3H\left(\sqrt{A(1-i-j)}+\sqrt{Bi}+\sqrt{Cj}\right)^2.
+\label{eq:residual}
+\end{equation}
+The polygon constraints imply $i+j\le 2F<1$. For any positive rational weights $u,v,w$, Cauchy--Schwarz bounds the squared sum by
+\[
+\left[u+(v-u)i+(w-u)j\right]\left[A/u+B/v+C/w\right].
+\]
+The maximum of the first factor is attained at a vertex of the polygon. These vertices are $(0,0)$, $(2F,0)$, $(0,G)$ and $(2(F-G),G)$.
+
+For a box $[L,R]\times[D,T]$, the code discards it if $R<2D$. Otherwise it clips $T$ to $\min(T,R/2)$. On the clipped box within the triangle, $A\le T$, $B\le R-2D$ and $C\le 4-L+T$. Also, $\delta\ge H-(R-D)$ and $C\ge 4-(R-D)$. Once the lower bound on $\delta$ is positive, these bounds give a rational lower enclosure of~\eqref{eq:residual}, using the vertex maximum in the Cauchy--Schwarz bound. The script accepts a box when the rational enclosure exceeds $0.0002162$ and bisects otherwise. The starting rectangle covers the triangle, clipping preserves coverage, and bisection gives pieces with disjoint interiors. The area of a leaf inside the triangle is the increment from $L$ to $R$ of $[(x-2D)_+^2-(x-2T)_+^2]/4$. On termination the exact sum must equal $h^2/4$. Two split rules accepted 115 and 120 boxes respectively.
+
+\section{Haar-moment interval calculation}
+For Haar $U\in\SU(2)$, $s=\operatorname{Re}\tr U/2$ has density $2\sqrt{1-s^2}/\pi$ on $[-1,1]$. Its odd moments vanish and its even moments are $\binom{2k}{k}/[4^k(k+1)]$. The numerical sweep uses the exponential tilt $e^{ts}$ over $0\le t\le 6\beta_*$. It divides this interval into 320 equal bins. Per bin the code first encloses tilted moments at the midpoint using a degree-80 exponential expansion. The omitted numerator terms have absolute sum bounded by $32\,t_0^{81}/81!$ at midpoint $t_0$, since $|s|\le 1$ and $e^{6\beta_*}<32$. It then uses a fifth-degree expansion in the displacement about the midpoint, with another outward remainder bound, and recentres at the tilted mean.~\cite{archive}
+
+For a bin, the script assembles weighted centred moments through harmonic features of total degree eight. For each harmonic index $\ell$, its finite block takes an entrywise absolute majorant of the centred moment matrix. The implementation adds the upper bound in~\eqref{eq:haar-tail} to the maximum over the finite blocks. If $M$ is a nonnegative majorant, a positive integer vector $v$ yields the bound $\rho(M)\le\max_k(Mv)_k/v_k$ by similarity with $\operatorname{diag}(v)$ and the row-sum norm. For a symmetric moment matrix whose absolute entries are bounded by $M$, the resulting bound also controls its operator norm. The implementation obtains $v$ numerically and computes the final row ratios with integer ceilings. Interval endpoints are stored as integers in units of $10^{-50}$.
+
+\paragraph{Relation between tensor and harmonic features.}
+Write a spin as $X=(s,\sqrt{1-s^2}\,\omega)$, where $\omega\in S^2$ is uniform and independent of $s$ under the axial tilt. The finite tensor feature of degree $n$ is $(\beta_*^n/n!)^{1/2}(X-me_1)^{\otimes n}$. Its Gram kernel is the $n$th power of the centred dot product times $\beta_*^n/n!$. Expanding that power with $i+j=n$ leaves angular factors $(\omega\cdot\omega')^j$. Let $Y_{\ell k}$ be a real orthonormal harmonic basis for probability area measure on $S^2$. The addition theorem and Legendre orthogonality give
+\[
+ x^j=\sum_{\ell=0}^j(2\ell+1)\lambda_{j\ell}P_\ell(x),\qquad
+ \lambda_{j\ell}=\frac12\int_{-1}^1 x^jP_\ell(x)\,dx .
+\]
+Rodrigues' formula and $\ell$ integrations by parts give zero for $j<\ell$ or odd $j-\ell$, and otherwise
+\[
+ \lambda_{j\ell}=\frac{j(j-1)\cdots(j-\ell+1)}
+ {(j-\ell+1)(j-\ell+3)\cdots(j+\ell+1)}.
+\]
+The numerator is one for $\ell=0$. This is the coefficient used by the code. Accordingly the features
+\[
+ \left(\frac{\beta_*^{i+j}\lambda_{j\ell}}{i!j!}\right)^{1/2}
+ (s-m)^i(1-s^2)^{j/2}Y_{\ell k}(\omega)
+ \quad (1\le i+j\le8)
+\]
+have, when summed over their indices, the same Gram kernel as the finite tensor features. Equality of Gram kernels gives an isometry between their feature spans by sending each feature vector to its counterpart and extending linearly. This preserves centred covariance norms and squared mean norms. Independence and angular orthogonality then split the covariance by $(\ell,k)$, with a mean only in the constant angular mode. For a fixed block, a raw matrix entry uses the mixed moment $\mathbb{E}[(s-m)^{i+i'}(1-s^2)^{(j+j')/2}]$ times the two displayed scalar weights. Subtracting the two means gives the centred entry bounded in the interval sweep.~\cite{upstream}
+
+\paragraph{Tail of the tensor features.}
+For the degree-$n$ tensor feature of a spin $X\in S^3$ with centre $m e_1$, the squared feature norm is $q(X)^n/n!$, where $q(X)=\beta_*(1+m^2-2ms)$ and $s=X_1$. Write $a$ for the tilted mean at the bin midpoint $t_0$, $\epsilon$ for an upper bound on $|m-a|$, $m_+$ for an upper bound on $m\ge0$, and $h$ for the bin half-width. Then
+\[
+ q(X)\le C-2\beta_* a s,\qquad C=\beta_*(1+a^2+2(1+a)\epsilon+\epsilon^2).
+\]
+This is the bound $m^2-a^2-2(m-a)s\le2(1+a)\epsilon+\epsilon^2$. Also $q(X)\le\beta_*(1+m_+)^2$ by the triangle inequality. The ratio of consecutive terms from degree nine onward is at most $\beta_*(1+m_+)^2/10<1$. The density of the tilt at $t$ relative to that at $t_0$ is at most $e^{2h}$ for $|t-t_0|\le h$ and $|s|\le1$. Thus
+\begin{equation}
+ \mathbb{E}_{t}\sum_{n\ge9}\frac{q(X)^n}{n!}
+ \le \frac{e^{2h}\,\mathbb{E}_{t_0}(C-2\beta_* a s)^9}
+ {9!\,[1-\beta_*(1+m_+)^2/10]} .
+ \label{eq:haar-tail}
+\end{equation}
+The code evaluates the numerator by the binomial expansion in the midpoint moments, with integer interval endpoints. Tensor degrees are orthogonal in feature space. For a unit $L^2$ probe, the norm squared of its pairing with the centred feature vector is the sum of its squared pairings with the finite and omitted degrees. Cauchy--Schwarz bounds the omitted part by~\eqref{eq:haar-tail}; Jensen bounds the omitted squared mean by the same quantity. This justifies the addition to both the covariance norm and the squared mean bound.
+
+For clarity, write the output tuple for bin $i$ as $(W_i,U_i,C_i,D_i,L_i)$. Its entries are the block norm bound including the tail, a squared mean-feature bound including the tail, a common lower variance bound, a lower transverse-variance bound, and an upper bound on the tilted mean. With $T_3$ the program's common upper bound on its sum of two squared third moments, the expression evaluated on an unordered pair is
+\begin{align*}
+p_{ij}&=\beta_*^2 C_j(1-L_i)^2/4, & q_{ij}&=\beta_*^2 C_i(1-L_j)^2/4,\\
+\eta_{ij}&=\tfrac{\beta_*^2}{2}(2D_iD_j+C_iD_j+D_iC_j)-\tfrac{\beta_*^3}{6}T_3,\\
+R_{ij}&=\frac{1}{1+\eta_{ij}}
+\sqrt{\frac{W_iW_j(1+U_i)(1+U_j)}{(1+p_{ij})(1+q_{ij})}}.
+\end{align*}
+The interval code checks $0<p_{ij},q_{ij},\eta_{ij}<1/4$ and computes the maximum upper endpoint $R_*$ across the $320\cdot321/2=51{,}360$ pairs, including the diagonal. The additional replay compares the integer endpoint directly with the bounds in Table~\ref{tab:bounds}. The formulas are implemented in \ttfile{wil\_alt.py}, with arithmetic in \ttfile{interval\_exact.py}.~\cite{archive}
+
+\section{Application to a conditional pair}\label{sec:pair}
+\paragraph{From 64 links to 56 ports.}
+Fix an odd site $o$. The cell contains the eight even stars at $o+a$, $a\in\{\pm e_1,\ldots,\pm e_4\}$. Their 64 unoriented links are distinct because each has only one even endpoint. Write $A_a=U_{o,o+a}$ and $V_{ab}=U_{o+a,o+a+b}$ for $b\ne-a$. Replacing $(A_a,V_{ab})$ with $(A_a,X_{ab}=A_aV_{ab})$ preserves product Haar by left invariance. A site-gauge transformation at $o+a$ can set $A_a$ to the identity while leaving the exterior links fixed. Each $X_{ab}$ is unchanged by this transformation, so the cell law for gauge-invariant observables reduces to the 56 two-link transports. A gauge at $o$ acts by common left multiplication on the ports, preserving this law for every fixed exterior. The even periods of at least 32 let these local configurations lift without wraparound.~\cite{upstream}
+
+Every plaquette meeting the cell has either one selected even corner or two. In the first case the two outgoing directions $b,d$ at $o+a$ are on distinct axes, with neither equal to $-a$. Its far corner $o+a+b+d$ lies outside the eight selected stars. Its other two links form a fixed exterior path $E$, giving the plaquette product $X_{ab}E X_{ad}^{-1}$ in the chosen frames. In the second case the two even corners are $o+a,o+c$ with perpendicular $a,c$, and the plaquette has odd corners $o,o+a+c$. Its product is $X_{ac}X_{ca}^{-1}$. There are 18 first-case bonds per star and 24 second-case bonds in the cell. This is exactly the adjacency in Section~\ref{sec:schur}: the port with $b=a$ has six same-star neighbours, and each other port has five same-star neighbours and one matching outside neighbour.
+
+\paragraph{The two-spin conditional law.}
+Hold all ports except a neighbouring pair fixed and absorb the direct bond's orthogonal frame into one spin. Each spin has at most five remaining incident bonds. For an actual coupling $0\le\beta\le\beta_*$, the joint weight in unit quaternions is $e^{h_x\cdot x+h_y\cdot y+\beta x\cdot y}$ with $|h_x|,|h_y|\le5\beta$. The mean-field recentering adds fields $\beta B$ and $\beta A$ where $A,B$ are the corresponding tilted means. The simultaneous map on the two means is a contraction in maximum norm since the derivative of the mean with respect to the field is a covariance of norm at most one and $\beta\le\beta_*<1$. The resulting fields have norm at most $6\beta\le6\beta_*$. Therefore both actual prior tilts lie in the same numerical bins as the endpoint calculation. Relative to these independent tilted priors the interaction is proportional to $e^{\beta(x-A)\cdot(y-B)}$.~\cite{upstream}
+
+Write the interaction as $1+\phi(x)^t\psi(y)$ using the positive-degree tensor features of the two centred spins with weights $\sqrt{\beta^n/n!}$. If the prior feature means are $u,v$, the normalizer is $Z=1+u^t v$. For probes translated to have zero prior means, the physical covariance multiplied by $Z$ is the pairing of their feature moments through $I-vu^t/Z$. This operator is a compression of the oblique projection onto $(1,u)^\perp$ along $(1,v)$, with norm at most $\sqrt{(1+\|u\|^2)(1+\|v\|^2)}/Z$. Each physical variance multiplied by $Z$ is bounded below by the associated prior variance times the minimum marginal weight. This follows by minimizing the corresponding squared error over constant shifts.
+
+\subsection{Uniform coupling bound}\label{sec:uniform-coupling}
+Put $\lambda=\beta/\beta_*$. For the two actual prior tilts, scale the degree-$n$ features at feature scale $\beta_*$ by $\lambda^{n/2}$. The operator norm of this scaling is at most $\sqrt{\lambda}$ since $n\ge1$. Thus the two prior covariance norms are at most $\lambda W_i,\lambda W_j$, and the squared feature means are bounded by $U_i,U_j$. For the joint normalizer, use the cubic Taylor lower bound for the exponential. The second moment is the trace of the product of the two spin covariances. Their lower bounds have eigenvalues $(C_i,D_i,D_i,D_i)$ and $(C_j,D_j,D_j,D_j)$ in their respective frames. Their trace product is at least $2D_iD_j+C_iD_j+D_iC_j$. The absolute third-moment contraction is at most $T_3$ by Cauchy--Schwarz on the two third central tensors. Hence $Z\ge 1+\lambda^2\eta_{ij}$. The certified argument bound $\beta_*(1+L_i)(1+L_j)<2$ permits $e^t\ge1+t+t^2/4$. Integrating over either prior gives marginal weight bounds $1+\lambda^2p_{ij}$ and $1+\lambda^2q_{ij}$, using $|x-A|\ge1-|A|$ and the analogous bound for $y$.
+
+Combining these estimates bounds the conditional maximal correlation by $R_{ij}F_{ij}(\lambda)$, where
+\[
+F_{ij}(\lambda)=\frac{\lambda(1+\eta_{ij})\sqrt{(1+p_{ij})(1+q_{ij})}}
+{(1+\lambda^2\eta_{ij})\sqrt{(1+\lambda^2p_{ij})(1+\lambda^2q_{ij})}} .
+\]
+For $0<\lambda\le1$ its logarithmic derivative satisfies
+\[
+\frac{d\log F_{ij}}{d\log\lambda}=
+1-\frac{2\lambda^2\eta_{ij}}{1+\lambda^2\eta_{ij}}
+ -\frac{\lambda^2p_{ij}}{1+\lambda^2p_{ij}}
+ -\frac{\lambda^2q_{ij}}{1+\lambda^2q_{ij}}\ge\frac15,
+\]
+since the certified $p_{ij},q_{ij},\eta_{ij}$ lie in $(0,1/4)$. Therefore $F_{ij}(\lambda)\le F_{ij}(1)=1$ for every bin pair. At $\beta=0$ the two ports have independent Haar laws and zero maximal correlation. The upper bound $R_*<0.1412606$ is consequently uniform in the exterior and in $\beta\in[0,\beta_*]$. This conclusion follows by maximizing a separate certified majorant on each bin pair. The bins used for the actual field can vary with $\beta$.~\cite{upstream}
+
+\section{The heat-bath gap and further scope}\label{sec:gap-scope}
+The initial derivation omitted half a squared-norm term in the radicand of its higher-order energy estimate. The first audit corrected this estimate by treating the double projection separately from the two single projections. The follow-up audit supplied the missing coverage of the full energy triangle. The two Schur margins and the triangle inequality reported here use the corrected calculation. The initial local gap $0.755$ and generator gap $0.020$ are superseded for this certificate.~\cite{upstream}
+
+Throughout $0\le\beta\le\beta_*$, the same comparison input $r=0.14131$ dominates the physical conditional correlations. The 56-port adjacency and all Schur and triangle certificates depend on this common input and the geometry. Appendix~\ref{app:cell} therefore gives the local eight-star bound $g\ge0.751$ on centred neutral functions throughout the interval. On the even periodic lattice, each update lies in eight cells and a conflicting pair lies in two, with cell weight $1/2$. The other mixed terms are products of commuting orthogonal residual projections and have nonnegative forms. Hence for $L$ the global star generator and $L_C$ the cell generators,
+\[
+ 4gL\le\tfrac12\sum_C L_C^2\le L^2+3L,
+ \qquad L^2\ge(4g-3)L\ge0.004L .
+\]
+Section~\ref{sec:transfer} connects this estimate to the physical Wilson transfer operator using a local sweep and a gauge-invariant slice probe.
+
+The twisted electric-flux estimate additionally requires the multi-collision sums and all-order continuation in the original continuation argument, specifically its estimates (6.1)--(6.2). Their source uses the earlier value $0.020$. An argument using the corrected bound must work with $0.004$ throughout; that continuation remains to be checked. The continuum existence and mass-gap problem involves a separate scaling limit.~\cite{upstream,jaffewitten}
+
+\input{transfer.tex}
+
+\Needspace{13\baselineskip}
+\paragraph{Reproducibility.}
+The companion bundle contains the original scripts and their output, an additional replay script, and the \LaTeX\ source. Run \ttfile{python3 -B checks/replay.py} with the versions listed in the bundle and Python assertions enabled. The replay reproduces the original checks and tests the exact rounded endpoints in Table~\ref{tab:bounds}.
+
+\paragraph{Contributions and use of AI.}
+Daegeon Kang coordinated the project and used the web version of ChatGPT, OpenAI Codex and Google Antigravity. He continued using web ChatGPT alongside the work in Antigravity. The project records identify GPT-6.3 Astra via Codex for the initial eight-star argument and its numerical verifier, and Gemini 4 Neon for the audits that corrected the double-projection estimate and checked the full energy triangle.~\cite{upstream,provenance}
+
+The manuscript and its numerical certificates were cross-checked in separate AI reviews using Codex and web ChatGPT. Both reviews reran the numerical checks. A later web ChatGPT review proposed checking the sector and Chebyshev steps, which were reconstructed in a Codex-assisted review. The companion bundle documents the verification runs and the source for each attribution.~\cite{provenance} This manuscript has not undergone independent human peer review.
+
+\clearpage
+\appendix
+\input{comparison.tex}
+\input{local-gap.tex}
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
+\bibitem{wilson} K. G. Wilson, ``Confinement of quarks,'' \href{https://journals.aps.org/prd/abstract/10.1103/PhysRevD.10.2445}{\emph{Phys. Rev. D} \textbf{10}, 2445--2459 (1974)}.
+\bibitem{archive} \emph{Numerical re-audit for $0\le\beta\le0.56$}. Unpublished project materials. The files are reproduced in the companion bundle under \ttfile{original/}.
+\bibitem{upstream} \emph{Four-dimensional pure $\SU(2)$ strong-coupling audit}. Unpublished project review, including the initial derivation, its audit reports and their source index. See \ttfile{upstream/} in the companion bundle.
+\bibitem{provenance} \emph{AI model attribution and source records}. Source note in the companion bundle.
+\bibitem{osterwalder} K. Osterwalder and E. Seiler, ``Gauge field theories on a lattice,'' \emph{Ann. Phys.} \textbf{110}, 440--471 (1978). \href{https://www.sciencedirect.com/science/article/pii/0003491678900398}{doi:10.1016/0003-4916(78)90039-8}.
+\bibitem{shen} H. Shen, R. Zhu, and X. Zhu, ``A stochastic analysis approach to lattice Yang--Mills at strong coupling,'' \href{https://link.springer.com/article/10.1007/s00220-022-04609-1}{\emph{Commun. Math. Phys.} \textbf{400}, 805--851 (2023)}.
+\bibitem{caputo} P. Caputo, G. Menz, and P. Tetali, ``Approximate tensorization of entropy at high temperature,'' \href{https://www.numdam.org/articles/10.5802/afst.1460/}{\emph{Ann. Fac. Sci. Toulouse Math.} \textbf{24}, 691--716 (2015)}.
+\bibitem{luscher} M. L\"uscher, ``Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories,'' \href{https://link.springer.com/article/10.1007/BF01614090}{\emph{Commun. Math. Phys.} \textbf{54}, 283--292 (1977)}.
+\bibitem{rajabu} H. T. Rajabu, ``A uniform transfer gap and a pressure bound for periodic four-dimensional $\SU(2)$ Wilson theory,'' preprint v1.0, Zenodo, December 12, 2026. \href{https://doi.org/10.5281/zenodo.25124486}{\nolinkurl{doi:10.5281/zenodo.25124486}}.
+\bibitem{aav} A. Anshu, I. Arad, and T. Vidick, ``Simple proof of the detectability lemma and spectral gap amplification,'' \href{https://doi.org/10.1103/PhysRevB.93.205142}{\emph{Phys. Rev. B} \textbf{93}, 205142 (2016)}.
+\bibitem{gh} D. Gosset and Y. Huang, ``Correlation length versus gap in frustration-free systems,'' \href{https://doi.org/10.1103/PhysRevLett.116.097202}{\emph{Phys. Rev. Lett.} \textbf{116}, 097202 (2016)}.
+\bibitem{early-sweep} \emph{Earlier project transfer-sweep derivation}. Unpublished project record. The selected excerpt and provenance are in the companion bundle.
+\bibitem{jaffewitten} A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{``Quantum Yang--Mills theory,''} Clay Mathematics Institute, Millennium Prize problem description.
+\end{thebibliography}
+\end{document}

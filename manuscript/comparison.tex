@@ -1,0 +1,40 @@
+\section{Non-Gaussian block comparisons}\label{app:comparison}
+
+Let $\mu$ on a finite product of compact spaces have a continuous density bounded above and below by positive constants relative to a product probability measure. We use the maximal correlation $\rho(U,V)$ between functions of two coordinate sets, centred and normalized in $L^2(\mu)$. Conditional bounds are uniform over the fixed coordinates. Suppose a symmetric positive definite matrix $M$, with nonpositive off-diagonals, bounds every fully conditional pair by $-M_{ij}/\sqrt{M_{ii}M_{jj}}$. For pairwise disjoint $U,V,C$, delete $C$ and eliminate the other coordinates outside $U\cup V$ by a Schur complement, giving $S$. Then, conditional on $C$, the two-block correlation is at most
+\begin{equation}
+\rho(U,V\mid C)\le \|S_{UU}^{-1/2}S_{UV}S_{VV}^{-1/2}\|_2 .
+\label{eq:block-bound}
+\end{equation}
+We give the scalar elimination and the two-block argument separately.
+
+\paragraph{Eliminating one coordinate.}
+On a three-coordinate fibre let $r_{xy},r_{xz},r_{yz}$ be the given pair bounds, each conditioned on the third variable. If the marginal $X,Y$ correlation $c$ is positive, take centred unit singular vectors $u(X),v(Y)$, so $E(u\mid Y)=cv$ and $E(v\mid X)=cu$. The conditional expectation between these two coordinates has a square-integrable kernel relative to the marginal laws by the density bounds, so the positive norm is attained. If $c\le r_{xy}$ the desired inequality follows immediately. Otherwise $E(u\mid Z)$ is nonzero, as the conditional $X,Y$ bound would otherwise give $c\le r_{xy}$. Put $w=E(u\mid Z)/\|E(u\mid Z)\|$, $a=\langle u,w\rangle$, and $b=\langle v,w\rangle$.
+
+Subtract conditional means for each pair. For $X,Y$ given $Z$, the product of the projection means has integral $ab$ and $\|E(v\mid Z)\|\ge |b|$. For the other two pairs use the singular equations and the analogous norm bound for the projection of $w$. Integrating the conditional variance bounds by Cauchy--Schwarz gives
+\begin{align*}
+ |c-ab|&\le r_{xy}\sqrt{(1-a^2)(1-b^2)},\\
+ |a-cb|&\le r_{xz}\sqrt{(1-c^2)(1-b^2)},\\
+ |b-ca|&\le r_{yz}\sqrt{(1-c^2)(1-a^2)}.
+\end{align*}
+The Gram matrix of $u,v,w$ is positive definite because a linear dependence under the joint law would hold under the equivalent product law, where the three nonconstant coordinate functions are linearly independent modulo constants. By cofactors, the absolute normalized off-diagonals of its inverse are bounded by $r_{xy},r_{xz},r_{yz}$. Eliminate the third coordinate in that inverse and normalize the remaining diagonal. The absolute off-diagonal is $c$, since the Schur complement is the inverse of the $X,Y$ Gram block. Hence
+\[
+ c\le \frac{r_{xy}+r_{xz}r_{yz}}{\sqrt{(1-r_{xz}^2)(1-r_{yz}^2)}}.
+\]
+The right-hand side is the corresponding normalized entry of the Schur complement of the unit-diagonal comparison matrix. Normalization commutes with elimination up to positive diagonal scaling. Schur complements preserve positive definiteness and the nonpositive off-diagonal signs here. Iterating the estimate yields conditional singleton comparisons on the marginal $U\cup V$.
+
+\paragraph{From singleton bounds to the block bound.}
+On the remaining product write $D_i=I-P_i$ for the projection residual of conditional expectation $P_i$ onto all coordinates except $i$. For a common test function $h$ set $s_i=\|D_i h\|$. On the two-coordinate fibre for $i,j$, subtract the fibre mean and let $P,Q$ be the projections onto the two centred coordinate subspaces. Their range angle is at most $r_{ij}=-S_{ij}/\sqrt{S_{ii}S_{jj}}<1$. Write a centred test vector as $v+w+z$ with $v\in\operatorname{ran}Q$, $w\in\operatorname{ran}P$, and $z$ orthogonal to both ranges. The sum of the ranges is closed by the angle bound. For $T=P|_{\operatorname{ran}Q}$, the inner product of $(I-P)v$ and $(I-Q)w$ is
+\[
+ -\langle Tv,(I-TT^*)w\rangle .
+\]
+Their squared norms are $\|(I-T^*T)^{1/2}v\|^2$ and $\|(I-TT^*)^{1/2}w\|^2$. Functional calculus, or the polynomial approximation of the square root, gives $(I-TT^*)^{1/2}T=T(I-T^*T)^{1/2}$. Since $\|T\|\le r_{ij}$ and $z$ adds a nonnegative squared norm to the inner product, we obtain
+\[
+ \langle D_i h,D_j h\rangle\ge -r_{ij}s_i s_j
+\]
+after conditional integration and Cauchy--Schwarz.
+
+Normalize the diagonal of $S$ and denote the normalized matrix by $N$. With $L_U=\sum_{i\in U}D_i$, $L_V=\sum_{i\in V}D_i$ and $L=L_U+L_V$, this gives $\|L_Uh\|^2\ge s_U^tN_{UU}s_U$ and the analogous inequality for $V$. The cross term is at least $s_U^tN_{UV}s_V$, bounded below by $-\rho_*\|L_U h\|\|L_V h\|$, where $\rho_*=\|N_{UU}^{-1/2}N_{UV}N_{VV}^{-1/2}\|<1$. The same norm is obtained with $S$ by the variational characterization of the bilinear form relative to its diagonal blocks. It follows that
+\[
+ \|Lh\|^2\ge(1-\rho_*)(\|L_Uh\|^2+\|L_Vh\|^2).
+\]
+There is a bounded inverse of $L$ on centred functions. Indeed summing the singleton quadratic bounds gives $\|Lh\|^2\ge \lambda_{\min}(N)\langle h,Lh\rangle$ and its kernel consists of constants by equivalence to the product law. If $Lh=f$, project $f$ onto the two whole-block residual subspaces in $\langle f,L_Uh+L_Vh\rangle$ and apply Cauchy--Schwarz. The resulting two-block heat-bath energy of $f$ is at least $(1-\rho_*)\|f\|^2$. Testing this lower bound on the sum of two centred unit block probes with correlation $c$ gives $c\le\rho_*$, by taking inner products of their conditional expectations with the opposite probe. Taking the supremum proves~\eqref{eq:block-bound}.

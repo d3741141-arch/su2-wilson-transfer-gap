@@ -1,0 +1,53 @@
+\section{The untwisted Wilson transfer-matrix gap}\label{sec:transfer}
+
+Fix $0\le\beta\le\beta_*$ and an even spatial torus with each period at least $32$. Use even temporal periods $N\ge32$. Use the common volume-uniform heat-bath bound $\gamma=0.004$ in Section~\ref{sec:gap-scope}. We will apply it to the full gauge-invariant space. Each even vertex's star is a disjoint block of links, and all link variables occur in these blocks. The common kernel of the conditional residuals consists of constants. Indeed the finite-volume Wilson density is equivalent to product Haar, and membership in the range of a block conditional expectation means that a function is independent of the coordinates of that block. Under product Haar, the independent block projections commute, and their product projects onto constants. Thus $L^2\ge\gamma L$ gives $L\ge\gamma I$ on the centred gauge-invariant space.
+
+\subsection{A sweep and its temporal range}\label{sec:sweep}
+Let $P_i$ be the even-star conditional expectation and $D_i=I-P_i$. Two distinct stars can interact only if their even centres are opposite corners of a plaquette. The differences of their centres are $\pm e_\mu\pm e_\nu$ for $\mu\ne\nu$, so the conflict degree is $\Delta=4\binom{4}{2}=24$. Colour the finite graph with at most $q=25$ colours and take a sweep $S=P_n\cdots P_1$ ordered by colour. Stars within a colour are disjoint and share no incident plaquette, so their conditional averages commute. All projections preserve constants, the Gibbs mean and the gauge-invariant space.
+
+Let $f_j=P_j f_{j-1}$, with $f_0=f$, and put $d_j=\|D_j f_{j-1}\|$, where norms are in the finite-volume Gibbs space. Then $\sum_j d_j^2=\|f\|^2-\|Sf\|^2$. The $i$th residual is zero just after $P_i$ acts. At a later commuting update it can only decrease; at a later conflicting update $j$ it grows by at most $d_j$, since $D_if_j=D_if_{j-1}-D_iD_jf_{j-1}$. Cauchy--Schwarz over the later neighbours of each $i$, followed by summation over $i$, gives
+\[
+ \gamma\|Sf\|^2\le\sum_i\|D_i Sf\|^2\le \Delta^2(\|f\|^2-\|Sf\|^2)
+\]
+for centred gauge-invariant $f$. Write $a=(1+\gamma/\Delta^2)^{-1}$. On this space $\|S\|\le\sqrt a$, and $K=S^*S$ has spectrum in $[0,a]$. This is the detectability-lemma projection estimate in the present conditional-expectation setting.~\cite{aav}
+
+For temporal support, assign to each link the times of both endpoints. An averaging block with centre at time $t$ can meet the support of an observable only when its temporal support contains $t$. Every plaquette incident to that block has all its vertices in the time interval $[t-1,t+1]$. The kernel uses only the exterior links of these plaquettes. Within a colour the block kernels factor given the remaining links. Thus a whole colour, and any partial application of it, enlarges the temporal support by at most $R=2$ per side, a conservative bound that works in either sweep order. A sweep costs at most $qR=50$ in temporal separation and $K$ costs at most $2qR=100$.
+
+Take gauge-invariant probes $f,g$ on two slices of circular distance $s$, with both centred in the finite-volume Gibbs law. At each step in a string of updates of temporal range less than $s$, either the update fixes the current $f$-side probe or its block misses the $g$-side slice. In the second case move it by self-adjointness onto $g$, which it fixes. The inner product is unchanged. Hence insertion of $S^k$ costs no pairing change for $kqR<s$, and insertion of $K^j$ for $0\le j\le k$ costs none for $2kqR<s$. The same statements hold for centred probes because subtracting a constant adds no support.
+
+\subsection{Wilson kernel and the physical sector}\label{sec:slice}
+Let $X=\SU(2)^{E_s}$ be the space of spatial links in one slice, with product Haar measure, and $W(U)$ the positive product of spatial plaquette weights. For adjacent configurations $U,V$ the mixed plaquettes have weight $\prod_{\ell\in E_s} k_\beta(U_\ell(g\cdot V)_\ell^{-1})$, where $g$ is the collection of temporal links, $g\cdot V$ is the spatial site-gauge action, and $k_\beta(H)=\exp(\beta\operatorname{Re}\tr H/2)$. Integrating $g$ with product Haar is the orthogonal projection $P_{\rm G}$ onto the spatial site-gauge invariant subspace. Splitting $W$ evenly across adjacent slices gives the transfer operator
+\[
+ T=M_{\sqrt W}\,C_\beta P_{\rm G}\,M_{\sqrt W},
+ \qquad C_\beta(U,V)=\prod_{\ell\in E_s}k_\beta(U_\ell V_\ell^{-1}) .
+\]
+This is the usual untwisted Wilson transfer representation.~\cite{luscher,osterwalder}
+
+The simultaneous site-gauge action on $U,V$ preserves $C_\beta(U,V)$ and $W(U)$ is gauge invariant. Thus $C_\beta$ and $M_{\sqrt W}$ commute with $P_{\rm G}$. In quaternion coordinates the kernel $C_\beta(U,V)$ is the exponential of $\beta$ times the sum of the real dot products of the link vectors. Its power series has nonnegative coefficients and each power is a tensor Gram kernel. It follows that $C_\beta\ge0$, and hence $T\ge0$. The kernel of $T$ is continuous and strictly positive pointwise on the compact product, so $T$ is Hilbert--Schmidt. A top real eigenfunction can be taken nonnegative by the variational principle. Any real top eigenfunction changing sign would strictly improve its Rayleigh quotient under absolute values, by strict positivity of the kernel. The top eigenspace is therefore one dimensional, since a second real eigenfunction orthogonal to the first would change sign. The eigenvalue equation gives a continuous representative $\phi_0>0$ with positive minimum.
+
+Every nonzero transfer eigenfunction is spatially gauge invariant because $P_{\rm G}T=T$. As a slice observable it is also invariant under the corresponding four-dimensional site-gauge transformations: only the gauges on its own slice act on its arguments. This is precisely the invariance sufficient for the heat-bath estimate. In a local star cell, the exterior-fixing gauge at its central odd vertex is the common left action on the ports. It need impose no global centre-flux parity. For example multiplication by $-I$ on spatial links across a periodic cut can reverse a winding Wilson loop while leaving site-gauge invariance intact. Such centre operations commute with $T$ when made on both slices. The simple positive ground state is invariant under them, and the argument applies to the full site-gauge invariant space, including eigenfunctions in any of the centre sectors.
+
+\subsection{From correlation estimates to a spectral bound}\label{sec:transfer-bound}
+Let $\lambda_0>0$ be the simple top eigenvalue and $\lambda_1$ the maximal spectral value on its orthogonal complement in the physical space. If $\lambda_1=0$ the asserted ratio bound follows. Otherwise choose normalized real eigenfunctions $\phi_0,\phi_1$ and set $F=\phi_1/\phi_0$. This is a bounded continuous gauge-invariant slice observable. The periodic integrals give
+\[
+ \mathbb E_N[F(0)F(s)]=\frac{\operatorname{Tr}(M_F T^s M_F T^{N-s})}{\operatorname{Tr}(T^N)}.
+\]
+The one-point and equal-time expressions insert $M_F$ and $M_{F^2}$ in the same trace. For fixed spatial size and fixed $s$, the normalized long power of $T$ tends in trace norm to $|\phi_0\rangle\langle\phi_0|$ because $T$ is Hilbert--Schmidt and its top eigenvalue is simple. Thus, as even $N\to\infty$, the mean, variance and distance-$s$ covariance of $F$ tend respectively to $0,1$ and $(\lambda_1/\lambda_0)^s$.
+
+Apply the insertion estimate to copies of $F$ centred at finite $N$. For $kqR<s$ the covariance is at most $a^{k/2}$ times the product of the probe norms. First take $N\to\infty$ for fixed $s$ and then take $s$-th roots with $k=\lfloor(s-1)/(qR)\rfloor$ and let $s\to\infty$. This proves the volume-independent lower bound
+\begin{equation}
+ -\log(\lambda_1/\lambda_0)\ \ge\ \frac{1}{100}\log\left(1+\frac{0.004}{24^2}\right)>6.94442\times10^{-8} .
+ \label{eq:transfer-basic}
+\end{equation}
+
+The same insertion argument applies to the Chebyshev filter, as used by Gosset and Huang for products of local projections.~\cite{gh} Here use the polynomial $p_k(x)=T_k(2x/a-1)/T_k(2/a-1)$ in $K$ for $2kqR<s$. Its coefficients sum to $p_k(1)=1$, so the pairing is unchanged. On $[0,a]$ its absolute value is bounded by
+\[
+ \frac1{\cosh(k\operatorname{arcosh}(2/a-1))}
+ \le 2\exp\bigl[-2k\operatorname{arsinh}(\sqrt\gamma/\Delta)\bigr].
+\]
+The identity uses $2/a-1=1+2\gamma/\Delta^2$. With $k=\lfloor(s-1)/(2qR)\rfloor$, the factor of two in the range of $K$ cancels the factor of two in the exponent. The strengthened bound is
+\begin{equation}
+ -\log(\lambda_1/\lambda_0)\ \ge\ \frac{1}{50}\operatorname{arsinh}\left(\frac{\sqrt{0.004}}{24}\right)>5.27045\times10^{-5} .
+ \label{eq:transfer-chebyshev}
+\end{equation}
+The two inequalities concern one time step, an untwisted lattice at fixed spacing, and the stated periodic spatial boxes. The bound is uniform over those spatial sizes and over $0\le\beta\le\beta_*$. At $\beta=0$ the kernel is constant, $T$ has rank one, and the gap is $+\infty$ by the convention for $\lambda_1=0$. The electric-flux area estimate involves the size dependence of a twisted free energy and requires a separate argument.~\cite{upstream,early-sweep}

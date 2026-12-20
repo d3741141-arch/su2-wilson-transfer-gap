@@ -1,0 +1,71 @@
+\section{The corrected local eight-star estimate}\label{app:cell}
+
+The corrected calculation uses the local 56-port cell described in Section~\ref{sec:pair}. We work with its conditional law for a fixed exterior. A function is \emph{neutral} if it is invariant under the common left multiplication at the central odd site. The law and the conditional projections on coordinate sets commute with this action. Transitivity on each single port implies that a centred neutral function has zero conditional mean on that port. Throughout this appendix all functions are centred and neutral.
+
+Write $A_i$ for the seven ports of star $i$, $Y_i$ for the six matching ports outside it, $P_i$ for the conditional expectation onto the complement of $A_i$, and $D_i=I-P_i$. The star generator is $L_8=\sum_i D_i$. A single star $A_i$ has exterior neighbours exactly $Y_i$. A pair of opposite stars has exterior neighbours exactly $Y_i\cup Y_{-i}$. In both cases the edges crossing this boundary form a matching. Conditional independence gives the corresponding prediction onto these neighbours. The local coordinates are the two-link transports from the central site. The Wilson density has a factor for each edge of the port graph. The same-star factors come from the pairs of nonopposite transverse directions, and the matching factors come from the plaquettes incident to the centre. The exterior links fix the frames in the same-star factors. These facts give the separator properties used below.~\cite{upstream}
+
+\subsection{Two estimates for the partner variables}
+First consider $n\ge2$ coordinates or coordinate blocks. Suppose all pair correlations conditioned on any subset of the other blocks are at most $t<1$. For a unit function $h$ orthogonal to all single-block functions, the generator that updates the $n$ blocks has energy at least $2(1-t)^{n-2}$. To see this, let $Q_i$ project onto all blocks except $i$ and $Q_{ij}$ onto all except $i,j$. With $v=\sum_i\|Q_i h\|^2$, the pair angle estimate conditional on the common blocks yields
+\[
+ v^2\le [1+(n-1)t]v+2(1-t)\sum_{i<j}\|Q_{ij}h\|^2 .
+\]
+Indeed in each pair subtract $Q_{ij}h$ and apply the angle bound to the two remaining projections. For $n=2$ both projections vanish. For the induction step, in the marginal omitting $i$, $Q_i h$ is again orthogonal to the individual blocks. Applying the induction hypothesis and summing over $i$ bounds the doubled pair sum by $[n-1-2(1-t)^{n-3}]v$. Thus $n-v\ge2(1-t)^{n-2}$.
+
+Next let $F$ be a centred neutral function on one star or on two opposite stars, and $Y$ their matching exterior. Write $U=E(F\mid Y)$ and $Y_-=Y\setminus\{y\}$ for one of the $n$ partner coordinates, with $x$ the match of $y$. Let $m$ bound the angle of $x,y$ conditional on $Y_-$ and let $p$ bound the angle between the star set with $x$ removed and $Y_-$ conditional on $x$. The separator gives $U=E[E(F\mid x,Y_-)\mid Y]$ and $E(F\mid x)=0$ by neutrality. Conditional projection and the two angle bounds give
+\[
+ \|U-E(U\mid Y_-)\|^2
+ \le m^2\bigl(p^2\|F\|^2-\|E(U\mid Y_-)\|^2\bigr).
+\]
+Here we subtract the common projection onto $Y_-$ before applying the first angle. The second angle bounds the squared norm of $E(F\mid x,Y_-)$ by $p^2\|F\|^2$. If the singleton generator on the partner variables has energy at least $k$ on the centred neutral space, summing gives
+\begin{equation}
+ \|U\|^2\le\frac{nm^2p^2}{k+(n-k)m^2}\|F\|^2 .
+ \label{eq:partner-prediction}
+\end{equation}
+The uniform bound holds over every matched edge by the signed axis permutations of the comparison graph.
+
+\subsection{The 12-partner comparison for opposite stars}
+For a pair of opposite stars, partition their 12 partners into six pairs, with each pair on one exterior star. Let $t_Z$ bound the correlations of two such pairs given any subset of the other pairs. The checker enumerates both relative directions (opposite and perpendicular) and the 16 conditioning subsets. Let $\rho_{\rm int}$ bound correlation of the two individual ports of a pair conditional on all other pairs. Within a fibre with the other pairs fixed, the two singleton residuals have energy at least $(1-\rho_{\rm int})$ times the whole-pair residual energy. This follows from the two-projection inequality $\|P+Q\|\le1+\rho_{\rm int}$ on the centred fibre. Consequently the generator $L_{12}$ formed by the 12 singleton updates has lower bound
+\[
+ h_{\rm hi}=2(1-\rho_{\rm int})(1-t_Z)^4
+\]
+on the orthogonal complement of the pair-additive subspace, by the first estimate above.
+
+For an additive function $U=\sum_j F_j$ with $F_j$ on pair $j$ and $\sum_j\|F_j\|^2=1$, set $C=\|U\|^2-1$, $B=\sum_x P_x F_{j(x)}$, and $V=\sum_x\|P_xF_{j(x)}\|^2$. Here $P_x$ averages over singleton $x$ in the 12-partner law. Then $L_{12}U=2U-B$, $\langle U,L_{12}U\rangle=2-V$, and $\langle U,B\rangle=2C+V$. If $\varepsilon_Z$ is the angle from $x$ to the other pairs conditioned on the other port of its own pair, single-port neutrality implies $\|P_xF_{j(x)}\|\le\varepsilon_Z\|F_{j(x)}\|$. Hence $V\le2\varepsilon_Z^2$ and $\|B\|^2\le12V$. The pair-additive subspace is closed by the Gram lower bound $1-5t_Z>0$.
+
+We record the completion used here and below. Suppose $LU=k_0 U-B$, $\langle U,LU\rangle=k_0-V$, $\langle U,B\rangle=k_0 C+V$, and the orthogonal complement has energy at least $h_0$. For $k<h_0$, complete the square in that complement. The off-diagonal pairing is unchanged by replacing $B$ with $B-\alpha U$. Taking the smaller root
+\[
+ \alpha=k_0-\sqrt{k_0^2-k(h_0-k)}
+\]
+cancels the coefficient of $C$, leaving the lower bound
+\begin{equation}
+ k_0-V-k-\frac{\|B\|^2-2\alpha V+\alpha^2}{h_0-k}.
+ \label{eq:completion}
+\end{equation}
+For the 12 partners use $k_0=2$, $h_0=h_{\rm hi}$ and $k=1.105$. The expression decreases with $V$ after using $\|B\|^2\le12V$. Its certified lower bound at $V=2\varepsilon_Z^2$ is the first Schur margin in Table~\ref{tab:bounds}. Thus $L_{12}\ge1.105$ on the centred neutral space. Applying~\eqref{eq:partner-prediction} with 12 partners gives the bound $G$ on the squared double prediction used in~\eqref{eq:residual}.
+
+\subsection{The eight-star complement and final Schur step}
+The four opposite pairs of stars are four groups. The two updates within each opposite pair commute by conditional independence. For a unit $h$ orthogonal to all individual-star functions, put
+\[
+ E=\sum_i\|D_ih\|^2,\qquad s=\sum_{\{i,j\}\text{ opposite}}\|D_iD_jh\|^2 ,\qquad v=4-E+s.
+\]
+Thus $0\le2s\le E$, and $v$ is the sum of squared norms of the four projections onto triples of groups. Let $w,u$ be the analogous sums over pairs and single groups. With $a$ the angle of two groups conditional on both other groups and $b$ the angle conditional on just one (marginalizing the fourth), the same common-projection estimate gives
+\[
+ v^2\le (1+3a)v+2(1-a)w,\qquad
+ (2w)^2\le v\bigl((1+2b)2w+6(1-b)u\bigr).
+\]
+For the second inequality, apply the three-block estimate to each triple after projecting $h$ onto it, then sum by Cauchy--Schwarz. Each pair is counted twice and each singleton three times. With $H=2(1-a)(1-b)$ and $\delta=H-E+s>0$, these two inequalities give
+\begin{equation}
+ v\delta(1+2b+\delta/(1-a))\le 3Hu.
+ \label{eq:cell-high}
+\end{equation}
+Indeed the first gives $2w/v\ge1+2b+\delta/(1-a)$ for $v>0$, and the second bounds the product of $2w/v$ with its excess above $1+2b$. In the region $E\le0.862$ one has $v>0$, and the triangle certificate gives $\delta>0$.
+
+For each opposite pair $\{i,j\}$ let $F_{ij}$ be the projection of $h$ onto that group. It is orthogonal to the functions of either star. Conditioning on the other star therefore bounds $\|P_iF_{ij}\|$ and $\|P_jF_{ij}\|$ by $f\|F_{ij}\|$, where $f$ is the angle between one star and the six other stars conditional on its opposite. The squared bound is $F=f^2$ in the main-text notation. The double projection has squared bound $G$ by the 12-partner comparison. If $u>0$, divide the total squared norms of the double-prediction and single-prediction pieces of the $F_{ij}$ by $u$, calling the fractions $j'$ and $i'$, respectively. Commutation gives orthogonality of all four pieces and $i'+2j'\le2F$, $j'\le G$. In the same decompositions of $h$, the two-residual, one-residual and no-residual squared norms summed over opposite pairs are $s$, $E-2s$ and $v$. Applying Cauchy--Schwarz to the sum of the pairings $\langle F_{ij},h\rangle$ gives
+\[
+ \sqrt{u}\le\sqrt{(1-i'-j')s}+\sqrt{i'(E-2s)}+\sqrt{j'v}.
+\]
+If $u=0$ this upper bound holds without specifying the fractions. Combining it with~\eqref{eq:cell-high} contradicts the strictly positive residual~\eqref{eq:residual} at $(x,y)=(E,s)$. Thus the orthogonal complement of the star-additive subspace has lower energy bound $h_0=0.862$.
+
+For the additive subspace let $U=\sum_i a_i$ with $a_i$ supported on $A_i$ and $\sum_i\|a_i\|^2=1$. The angles $c,d$ bound the perpendicular and opposite star pairs, respectively, after conditioning on a single port as in the checker. Both neutral functions have zero conditional mean on that port. The additive Gram bound $1-6c-d>0$ ensures closedness. For $B=\sum_i P_i a_i$, $V=\sum_i\|P_i a_i\|^2$ and $C=\|U\|^2-1$, the identities in~\eqref{eq:completion} hold with $k_0=1$. To bound $V$, let $\ell$ be the larger of the two singleton angles in a star's six partners conditional on the other four. Successive elimination sends a uniform pair bound $t$ to at most $t/(1-t)$ by the scalar comparison proved above. All marginal pair angles needed in the first partner estimate are therefore bounded by $\ell/(1-4\ell)<1$. Neutrality gives orthogonality to singletons. The partner generator has lower energy bound $h_Y=2[1-\ell/(1-4\ell)]^4$, and~\eqref{eq:partner-prediction} gives $V\le v_0=6m^2p^2/[h_Y+(6-h_Y)m^2]$.
+
+Finally $z,w$ in the checker bound the pair angles of $Y_i$ with $Y_{-i}$ or with a perpendicular $Y_j$, respectively, after conditioning on a selected single port. Again the two predictions have zero conditional mean on the selected port. In the perpendicular case choose the port of $Y_i$ whose first coordinate is $j$; the other cases follow by signed permutation. Thus $\|B\|^2\le(1+z+6w)V$. Apply~\eqref{eq:completion} with $k_0=1$, $k=0.751$, $h_0=0.862$. Its lower bound decreases with $V$ after inserting this bound on $\|B\|^2$. The checker verifies the positive second Schur margin of Table~\ref{tab:bounds} at $V=v_0$. We obtain the corrected local bound $L_8\ge0.751$ on the centred neutral cell space, uniformly in the fixed exterior.
