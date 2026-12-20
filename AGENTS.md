@@ -1,0 +1,7 @@
+# SU(2) Wilson numerical certificates
+
+- `manuscript/` contains the LaTeX source and matching PDF. The review bundle covers 0≤β≤0.56 using one endpoint certificate and distinguishes local results, the fixed-spacing transfer-matrix bound, and twisted electric-flux continuation.
+- `original/exactcheck.py` constructs the 56-port matrix, checks exact Schur inequalities, and verifies triangle residuals and coverage. The prior checker remains available in the v0.1.3 snapshot. `original/wil_alt.py` computes the Wilson interval sweep, using fixed-point outward rounding and rational checks from `original/interval_exact.py`.
+- `checks/replay.py` runs both computations with assertions enabled and checks the prescribed rational thresholds. Triangle leaf counts are diagnostic. The replay checks the displayed transfer decimals using rational inequalities; the analytic connection is in `manuscript/transfer.tex`. Maintain the full-domain coverage check and test changes with a second split rule.
+- `upstream/sol_schur_audit.py` and `upstream/sol_wil_audit.py` are earlier Arb checks. `upstream/evidence/` preserves annotated historical excerpts. The historical continuation uses the original gamma; the corrected local-to-global calculation gives gamma at least 0.004.
+- `README.md` explains reproduction and `LICENSE` gives the code and manuscript scopes. `SHA256SUMS` verifies the release tree. Rebuild the PDF, check links and replay an extracted copy before handing off a release candidate.
