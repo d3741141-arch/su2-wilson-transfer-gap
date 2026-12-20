@@ -1,0 +1,8 @@
+exact SPD certificates: 47 D upper: 0.161401935 tZ: 0.053677836 margin12 lower: 0.006833987929165724 margin8 lower: 0.005337526848280185
+exact triangle certificates: 115 minimum lower: 0.00021620052310561164
+bins 80
+bins 160
+bins 240
+bins 320
+Wilson alternative integer interval / positive-vector certificate, bins, harmonics: 320 8
+max angle upper, worst bins, remainder to threshold [0.1412605994851072,0.1412605994851072] (18, 18) [4.940051489283627e-05,4.940051489283627e-05]
