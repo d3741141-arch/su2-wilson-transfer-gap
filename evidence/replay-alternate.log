@@ -1,0 +1,29 @@
+Python 3.12.14; NumPy 2.3.5; SymPy 1.14.0
+exact SPD certificates: 47 D upper: 0.161401935 tZ: 0.053677836 margin12 lower: 0.006833987929165724 margin8 lower: 0.005337526848280185
+OK  47 Schur certificates
+OK  56-port matrix size
+OK  56-port matrix symmetry and row diagonal-dominance margin 0.15214
+OK  triangle coefficients satisfy 0 < G < F and 2F < 1
+OK  positive factors and denominators in triangle and Schur bounds
+OK  6c + d < 0.161402
+OK  t_Z < 0.053678
+OK  12-block Schur margin > 0.0068339
+OK  8-block Schur margin > 0.0053375
+OK  auxiliary angle and Schur root bounds used in the cell proof
+Triangle split ratio 1; accepted boxes 120
+OK  exact full triangle area
+OK  triangle lower bound > 0.0002162
+Replaying the Wilson interval sweep
+bins 80
+bins 160
+bins 240
+bins 320
+Wilson alternative integer interval / positive-vector certificate, bins, harmonics: 320 8
+max angle upper, worst bins, remainder to threshold [0.1412605994851072,0.1412605994851072] (18, 18) [4.940051489283627e-05,4.940051489283627e-05]
+OK  Wilson coupling beta = 14/25
+OK  320 bins and 51,360 unordered pairs, including the diagonal
+OK  features through total degree 8
+OK  Wilson-moment envelope maximum < 0.1412606
+OK  margin to the 0.14131 comparison threshold > 0.0000494
+OK  basic transfer expression > 6.94442e-8
+OK  Chebyshev transfer expression > 5.27045e-5
